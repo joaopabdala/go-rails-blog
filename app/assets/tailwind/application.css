@@ -1,1 +1,11 @@
 @import "tailwindcss";
+
+/* No v4, você importa os plugins oficiais assim: */
+@plugin "@tailwindcss/typography";
+@plugin "@tailwindcss/forms";
+@plugin "@tailwindcss/aspect-ratio";
+
+/* Suas customizações vêm abaixo */
+@theme {
+    --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}

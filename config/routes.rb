@@ -13,6 +13,4 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   resources :blog_posts
   root "blog_posts#index"
-
-
 end

@@ -1,6 +1,6 @@
 class BlogPostsController < ApplicationController
-  before_action :authenticate_user!, except: [:index, :show]
-  before_action :set_blog_post, only: [:show, :edit, :update, :destroy]
+  before_action :authenticate_user!, except: [ :index, :show ]
+  before_action :set_blog_post, only: [ :show, :edit, :update, :destroy ]
 
   def index
     @blog_posts = BlogPost.all
@@ -8,7 +8,6 @@ class BlogPostsController < ApplicationController
 
   def show
     redirect_to root_path if @blog_post.title.blank? && @blog_post.body.blank?
-
   end
 
   def new
