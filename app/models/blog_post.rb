@@ -1,6 +1,8 @@
 class BlogPost < ApplicationRecord
+  has_rich_text :content
+
   validates :title, presence: true, length: { minimum: 5 }
-  validates :body, presence: true, length: { minimum: 5 }
+  validates :content, presence: true, length: { minimum: 5 }
 
   scope :sorted, -> { order(arel_table[:published_at].desc.nulls_last).order(updated_at: :desc) }
   scope :draft, -> { where(published: nil) }
