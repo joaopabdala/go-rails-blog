@@ -1,24 +1,20 @@
-# README
+# Ruby on Rails Blog
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+This is a study project developed following the **"Build a Blog with Rails 7"** tutorial by **GoRails**. The main objective was to learn the fundamentals of the Ruby on Rails framework.
 
-Things you may want to cover:
+## 🛠️ What was practiced:
 
-* Ruby version
+* **Basic CRUD:** Creating, reading, updating, and deleting posts.
+* **Routing:** Configuring RESTful routes.
+* **MVC:** Organizing code between Models, Views, and Controllers.
+* **Action Text:** Implementing a rich text editor for posts.
+* **Active Storage:** Image upload system for post covers.
+* **Authentication:** Using the Devise gem for user login.
+* **Pagination:** Implementing the Pagy gem to organize listings.
+* **Tailwind CSS:** Visual styling (custom dark theme).
 
-* System dependencies
+## 🚀 How to run:
 
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+1. `bundle install`
+2. `bin/rails db:prepare`
+3. `./bin/dev`
