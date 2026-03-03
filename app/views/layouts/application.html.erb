@@ -1,43 +1,44 @@
 <!DOCTYPE html>
-<html>
+<html class="bg-[#0A0A0A]">
 <head>
   <title><%= content_for(:title) || "Blog" %></title>
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="application-name" content="Blog">
-  <meta name="mobile-web-app-capable" content="yes">
   <%= csrf_meta_tags %>
   <%= csp_meta_tag %>
-
-  <%= yield :head %>
-
-  <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-  <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
-
-  <link rel="icon" href="/icon.png" type="image/png">
-  <link rel="icon" href="/icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/icon.png">
-
-  <%# Includes all stylesheet files in app/assets/stylesheets %>
-    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
   <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
   <%= javascript_importmap_tags %>
 </head>
 
-<body class="prose mx-auto">
-  <p class="notice"><%= notice %></p>
-  <p class="alert"><%= alert %></p>
-  <div>
-    <% if user_signed_in? %>
-      <%= link_to 'Profile', edit_user_registration_path %>
-      <%= link_to 'New Post', new_blog_post_path %>
-      <%= button_to 'Log out', destroy_user_session_path, method: :delete, class: 'btn btn-danger' %>
-    <% else %>
-      <%= link_to 'Login', new_user_session_path, class: 'btn btn-primary' %>
-      <%= link_to 'Sign up', new_user_registration_path, class: 'btn btn-primary' %>
+<body class="bg-[#0A0A0A] text-gray-200 antialiased">
+<header class="bg-[#121212] border-b border-[#880808] py-4 mb-10 shadow-2xl">
+  <nav class="container mx-auto max-w-4xl px-4 flex justify-between items-center">
+    <%= link_to "BLOG", root_path, class: "text-2xl font-black tracking-tighter text-[#880808] hover:text-[#A52A2A] transition" %>
 
+    <div class="flex items-center gap-6">
+      <% if user_signed_in? %>
+        <%= link_to 'New Post', new_blog_post_path, class: "text-sm font-bold hover:text-[#880808]" %>
+        <%= button_to 'Log out', destroy_user_session_path, method: :delete, class: "text-sm font-bold text-[#880808] hover:text-white bg-transparent border-0 cursor-pointer" %>
+      <% else %>
+        <%= link_to 'Login', new_user_session_path, class: "text-sm font-bold hover:text-[#880808]" %>
+        <%= link_to 'Sign up', new_user_registration_path, class: "text-sm font-bold bg-[#880808] text-black px-4 py-2 rounded hover:bg-[#A52A2A] transition" %>
+      <% end %>
+    </div>
+  </nav>
+</header>
+
+<main class="container mx-auto max-w-4xl px-4">
+  <% if notice %>
+    <div class="bg-[#121212] border-l-4 border-green-600 p-4 mb-6 text-green-500"><%= notice %></div>
   <% end %>
+
+  <% if alert %>
+    <div class="bg-[#121212] border-l-4 border-[#880808] p-4 mb-6 text-[#880808]"><%= alert %></div>
+  <% end %>
+
+  <%# A classe prose-invert é essencial para o texto aparecer no fundo escuro %>
+  <div class="prose prose-invert prose-headings:text-[#880808] prose-a:text-[#880808] max-w-none">
+    <%= yield %>
   </div>
-  <%= yield %>
+</main>
 </body>
 </html>

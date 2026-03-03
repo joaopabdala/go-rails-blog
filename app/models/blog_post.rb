@@ -4,7 +4,7 @@ class BlogPost < ApplicationRecord
   validates :title, presence: true, length: { minimum: 5 }
   validates :content, presence: true, length: { minimum: 5 }
 
-  scope :sorted, -> { order(arel_table[:published_at].desc.nulls_last).order(updated_at: :desc) }
+  scope :sorted, -> { order(arel_table[:published_at].desc.nulls_first).order(updated_at: :desc) }
   scope :draft, -> { where(published: nil) }
   scope :published, -> { where("published_at <= ?", Time.current) }
   scope :scheduled, -> { where("published_at > ?", Time.current) }

@@ -1,2 +1,16 @@
-<h1>My blog</h1>
-<%= render partial: "blog_posts/partials/blog_post_preview", collection: @blog_posts , as: :blog_post, fallback: "Nenhum post encontrado." %>
+<h1 class="text-4xl font-black uppercase tracking-tighter text-[#880808] mb-10 border-b-2 border-[#880808] pb-2 inline-block">
+  My Blog
+</h1>
+
+<div class="grid gap-8">
+  <%= render partial: "blog_posts/partials/blog_post_preview",
+             collection: @blog_posts,
+             as: :blog_post,
+             fallback: "Nenhum post encontrado." %>
+</div>
+
+<div class="mt-12 flex justify-center">
+  <div class="pagy-blood">
+    <%== @pagy.series_nav %>
+  </div>
+</div>

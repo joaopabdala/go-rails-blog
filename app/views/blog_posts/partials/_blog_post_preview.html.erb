@@ -1,13 +1,10 @@
-<div>
-  <h2><%= link_to blog_post.title, blog_post %></h2>
-  <% if blog_post.draft? %>
-  <div class="p-2 rounded bg-gray-100 text-gray-900">
-    Draft
-  </div>
-    <% elsif blog_post.scheduled? %>
-      <div class="p-2 rounded bg-blue-100 text-blue-900">
-        Draft
-      </div>
-  <% end %>
-  <p><%= blog_post.content %></p>
+<%# app/views/blog_posts/partials/_blog_post_preview.html.erb %>
+<div class="bg-[#121212] p-6 rounded-lg border border-transparent hover:border-[#880808] transition group">
+  <h2 class="text-2xl font-bold mb-2">
+    <%= link_to blog_post.title, blog_post, class: "group-hover:text-[#880808] transition" %>
+  </h2>
+  <p class="text-gray-400 text-sm mb-4">
+    Publicado em <%= blog_post.created_at.strftime("%d/%m/%Y") %>
+  </p>
+  <%= link_to "Ler mais →", blog_post, class: "text-[#880808] font-bold hover:underline" %>
 </div>
