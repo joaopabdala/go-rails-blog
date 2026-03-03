@@ -1,6 +1,6 @@
 class BlogPostsController < ApplicationController
-  before_action :authenticate_user!, except: [:index, :show]
-  before_action :set_blog_post, only: [:show, :edit, :update, :destroy]
+  before_action :authenticate_user!, except: [ :index, :show ]
+  before_action :set_blog_post, only: [ :show, :edit, :update, :destroy ]
 
   def index
     @blog_posts = user_signed_in? ? BlogPost.all.sorted : BlogPost.published.sorted

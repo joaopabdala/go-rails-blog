@@ -8,10 +8,9 @@ class BlogPosts::CoverImagesController < ApplicationController
     @blog_post.cover_image.purge_later
 
     respond_to do |format|
-      format.html {redirect_to edit_blog_post_path(@blog_post)}
-      format.turbo_stream {render turbo_stream: turbo_stream.remove(dom_id(@blog_post, :cover_image))}
+      format.html { redirect_to edit_blog_post_path(@blog_post) }
+      format.turbo_stream { render turbo_stream: turbo_stream.remove(dom_id(@blog_post, :cover_image)) }
     end
-
   end
 
 
