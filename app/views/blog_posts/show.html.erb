@@ -1,5 +1,6 @@
 <h2><%= @blog_post.title %></h2>
 <p><%= @blog_post.content %></p>
+<%= image_tag @blog_post.cover_image if @blog_post.cover_image.present? %>
 
 
 <p><%= link_to "edit", edit_blog_post_path(@blog_post) if user_signed_in?%></p>

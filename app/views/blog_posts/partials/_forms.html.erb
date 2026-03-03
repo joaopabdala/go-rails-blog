@@ -15,6 +15,28 @@
   </div>
 
   <div class="flex flex-col gap-2">
+    <%= form.label :cover_image, class: "text-sm font-bold uppercase tracking-widest text-gray-500" %>
+
+    <% if blog_post.cover_image.attached? %>
+      <div class="mb-4 relative w-32">
+        <div id="<%= dom_id(blog_post, :cover_image)%>">
+
+          <%= image_tag blog_post.cover_image, class: "w-32 h-32 object-cover rounded border border-[#880808]" %>
+          <%= link_to "×",
+                      blog_post_cover_image_path(blog_post),
+                      data: { turbo_method: :delete, turbo_confirm: "Remover imagem?" },
+                      class: "absolute -top-2 -right-2 bg-[#880808] text-black w-6 h-6 rounded-full flex items-center justify-center font-bold hover:bg-[#A52A2A]" %>
+        </div>
+      </div>
+    <% end %>
+
+    <div class="bg-[#121212] border-2 border-[#1a1a1a] focus-within:border-[#880808] rounded p-2 transition">
+      <%# O campo de arquivo deve estar FORA do IF para permitir o primeiro upload %>
+      <%= form.file_field :cover_image, class: "text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-sm file:font-semibold file:bg-[#1a1a1a] file:text-[#880808] hover:file:bg-[#222]" %>
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-2">
     <%= form.label :content, class: "text-sm font-bold uppercase tracking-widest text-gray-500" %>
     <div class="bg-[#121212] border-2 border-[#1a1a1a] focus-within:border-[#880808] rounded p-2 transition">
       <%= form.rich_text_area :content %>
