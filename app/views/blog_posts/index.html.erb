@@ -9,8 +9,11 @@
              fallback: "Nenhum post encontrado." %>
 </div>
 
-<div class="mt-12 flex justify-center">
-  <div class="pagy-blood">
-    <%== @pagy.series_nav %>
+
+<% if @pagy.count > @pagy.limit %>
+  <div class="mt-12 flex justify-center">
+    <div class="pagy-blood">
+      <%== @pagy.series_nav %>
+    </div>
   </div>
-</div>
+<% end %>
